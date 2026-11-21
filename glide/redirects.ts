@@ -1,48 +1,51 @@
 const redirects = [
-  {
-    redirect_to: "meme.vern.cc",
-    redirect_from: [
-           "knowyourmeme.com",
-    ],
-  },
-  {
-    redirect_to: "biblioreads.eu.org",
-    redirect_from: [
-           "www.goodreads.com",
-           "goodreads.com",
-    ],
-  },
-  {
-    redirect_to: "red.chatoyer.de",
-    redirect_from: [
-           "www.reddit.com",
-           "reddit.com",
-    ],
-  },
+  swap("meme.vern.cc", [
+    "knowyourmeme.com",
+  ]),
+  swap("biblioreads.eu.org", [
+    "www.goodreads.com",
+    "goodreads.com",
+  ]),
+  swap("red.chatoyer.de", [
+    "www.reddit.com",
+    "reddit.com",
+  ]),
+  replace(
+    "https://www.youtube.com/watch?v=\\1",
+    "^https://(?:www\\.|m\\.)?youtube\\.com/shorts/([^/?#]+).*$",
+  ),
 ]
+
+function swap(redirect_to, redirect_froms) {
+  return {
+    redirect: { transform: { host: redirect_to } },
+    condition: { requestDomains: redirect_froms },
+  }
+}
+
+function replace(redirect_to, redirect_from) {
+  return {
+    redirect: { regexSubstitution: redirect_to },
+    condition: { regexFilter: redirect_from },
+  }
+}
 
 glide.autocmds.create("ConfigLoaded", async () => {
   for (const [id, redirect] of redirects.entries())
     // id is 0 is ignored
-    await configureRedirect(id+1, redirect.redirect_to, redirect.redirect_from)
+    await configureRedirect(id+1, redirect)
   cleanupDanglingRedirects(redirects)
 });
 
-async function configureRedirect(id, redirect_to, redirect_froms) {
+async function configureRedirect(id, { redirect, condition }) {
   await browser.declarativeNetRequest.updateDynamicRules({
    removeRuleIds: [id],
    addRules: [
      {
        id: id,
        priority: 1,
-       action: {
-         type: "redirect",
-         redirect: { transform: { host: redirect_to} },
-       },
-       condition: {
-         requestDomains: redirect_froms,
-         resourceTypes: ["main_frame"],
-       },
+       action: { type: "redirect", redirect },
+       condition: { ...condition, resourceTypes: ["main_frame"] },
      },
    ],
   })
