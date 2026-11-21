@@ -78,6 +78,7 @@ const thinkingMessages = [
   "Finagling...",
   "Fizzing...",
   "Flattering...",
+  "Flabbergasting...",
   "Flibbertigibbeting...",
   "Flittering...",
   "Flonking...",
