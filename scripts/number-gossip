@@ -1,9 +1,31 @@
 #!/usr/bin/env nu
 
-def main [number: int] {
-  open ~/scripts/numbergossip.txt
-  | lines
-  | get ($number - 1)
-  | str replace --all ' ' (char newline)
+def main [numberOrProperty] {
+  if ($numberOrProperty | is-int) {
+    open ~/scripts/numbergossip.txt
+    | lines
+    | get ($numberOrProperty | into int | $in - 1)
+    | str replace --all ' ' (char newline)
+  } else {
+    open ~/scripts/numbergossip.txt
+    | lines
+    | enumerate
+    | where ($it.item | has-property $numberOrProperty)
+    | get index
+    | str join ' '
+  }
 }
 
+def is-int [] {
+  try {
+    into int
+    true
+  } catch {
+    false
+  }
+}
+
+def has-property [property] {
+  str lowercase
+  | $in =~ $"\(?i)\\b($property | str escape-regex)\\b"
+}
