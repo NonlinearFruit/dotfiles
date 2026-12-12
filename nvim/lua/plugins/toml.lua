@@ -20,6 +20,7 @@ end
 
 local function configure()
   install_lsp_and_dap_if_needed()
+  require("nvim-treesitter").install({ "toml" })
   configure_lsp()
   vim.lsp.enable("taplo")
 end

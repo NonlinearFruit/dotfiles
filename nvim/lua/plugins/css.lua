@@ -6,6 +6,7 @@ end
 
 local function configure()
   install_lsp_and_dap_if_needed()
+  require("nvim-treesitter").install({ "css" })
   vim.lsp.enable("css-lsp")
 end
 

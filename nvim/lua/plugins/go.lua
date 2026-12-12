@@ -52,6 +52,7 @@ end
 
 local function configure()
   install_lsp_and_dap_if_needed()
+  require("nvim-treesitter").install({ "go" })
   configure_dap()
   vim.lsp.enable("gopls")
 end

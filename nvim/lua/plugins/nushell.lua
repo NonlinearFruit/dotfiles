@@ -22,6 +22,7 @@ local function configure_dap()
 end
 
 local function configure()
+  require("nvim-treesitter").install({ "nu" })
   -- lsp comes with nushell out-of-the-box
   vim.lsp.enable("nushell")
   configure_dap()

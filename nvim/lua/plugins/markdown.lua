@@ -19,6 +19,7 @@ local function configure()
   require("installer").install_if_missing({
     "marksman", -- LSP requires `sudo dnf install libicu` or `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`
   })
+  require("nvim-treesitter").install({ "bash" })
   vim.api.nvim_create_autocmd("FileType", {
     pattern = "markdown",
     callback = set_options,

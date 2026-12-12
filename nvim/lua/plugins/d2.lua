@@ -1,5 +1,5 @@
 local function configure()
-  vim.cmd("TSInstall d2")
+  require("nvim-treesitter").install({ "d2" })
   vim.filetype.add({
     extension = { d2 = "d2" },
   })
@@ -13,5 +13,3 @@ return {
   build = "make nvim-install",
   config = configure,
 }
-
--- And `:TSInstall d2`

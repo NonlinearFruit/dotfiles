@@ -22,6 +22,7 @@ end
 local function configure()
   runner_keybindings()
   install_lsp_if_needed()
+  require("nvim-treesitter").install({ "clojure" })
   -- :LspStart on first load
   vim.lsp.enable("clojure_lsp")
 end
