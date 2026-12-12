@@ -72,6 +72,14 @@ Automation for initializing a fresh OS
 ~/.local/share/nvim/mason/bin/stylua --verify . # Lua
 ```
 
+## Checks
+
+Run all the guardrails
+
+```sh
+mise run check
+```
+
 ## Restarting
 
 - Throw away current nvim config

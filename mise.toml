@@ -6,6 +6,14 @@ description = "Print setups/<name>.sh for piping to sh"
 usage = 'arg "<name>" help="Setup name from setups/"'
 run = 'cat "setups/${usage_name?}.sh"'
 
+[tools]
+"aqua:nushell/nushell" = "0.116.1"
+node = "24.14.1"
+
+[tasks.check]
+description = "Run every guardrail"
+run = "nu --no-config-file tools/check.nu"
+
 [dotfiles]
 "~/.bash_aliases" = "bash-aliases.sh"
 "~/.bashrc" = "bashrc.sh"

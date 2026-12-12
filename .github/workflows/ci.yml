@@ -3,12 +3,11 @@ name: Dry Run
 on: [push, pull_request]
 
 jobs:
-  Lua:
+  Check:
     runs-on: ubuntu-latest
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v3
-      - uses: JohnnyMorganz/stylua-action@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
-          args: --check .
+      - uses: jdx/mise-action@v2
+      - run: mise run check
