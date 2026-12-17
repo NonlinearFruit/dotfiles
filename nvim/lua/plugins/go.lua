@@ -20,7 +20,7 @@ local function configure_dap()
       args = { "dap", "-l", "127.0.0.1:${port}" },
     },
     options = {
-      initialize_timeout_sec = 20
+      initialize_timeout_sec = 20,
     },
   }
 
