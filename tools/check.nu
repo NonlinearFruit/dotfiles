@@ -8,7 +8,7 @@ const IGNORE = [
 def main [] {
   assert-mise-dotfiles-exist
   assert-dotfiles-are-syntactically-correct
-  ^git rekt | complete | exit $in.exit_code
+  assert-not-rekt
 }
 
 def assert-mise-dotfiles-exist [] {
@@ -94,6 +94,15 @@ def assert-files-are-parseable [] {
   | if ($in | is-not-empty) {
     print -e "Files that do not parse:"
     $in | each {|f| print -e $"  ($f)" }
+    exit 1
+  }
+}
+
+def assert-not-rekt [] {
+  if (git --list-cmds=alias) !~ rekt {
+    print "No git rekt"
+  } else if (^git rekt | complete | $in.exit_code != 0) {
+    print -e "rekt"
     exit 1
   }
 }
