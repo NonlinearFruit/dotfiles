@@ -3,13 +3,13 @@
 # Reprints output from a specific command in the tmux pane history
 def main [--cmd=""] {
   tmux-pane-history
-  | split row --regex $' *($env.USER)@.*\n *'
-  | parse $'$ {cmd}(char newline){output}'
+  | split row --regex ('(?m)^ *' + $env.USER + '@.*\n [$] ')
+  | skip 1
+  | parse $'{cmd}(char newline){output}'
   | where cmd !~ ^reprint
   | if $cmd == "" {
     reverse
     | uniq-by cmd
-    | reverse
     | input list --fuzzy --display cmd
   } else {
     where cmd =~ $cmd
