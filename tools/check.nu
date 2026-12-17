@@ -172,6 +172,5 @@ def is-js-parseable [] {
 }
 
 def is-nu-parseable [] {
-  open --raw $in
-  | nu-check
+  nu-check $in
 }
